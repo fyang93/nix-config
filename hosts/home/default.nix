@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports =
@@ -18,6 +18,14 @@
   boot.loader.efi.canTouchEfiVariables = true;
   
   networking.hostName = "home"; # Define your hostname.
+
+  # 16 GiB swapfile for additional headroom during memory spikes.
+  swapDevices = lib.mkForce [{
+    device = lib.mkForce "/var/lib/swapfile";
+    size = 16 * 1024; # MiB
+    label = lib.mkForce "swapfile";
+  }];
+
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -26,6 +34,7 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  services.cloudflare-warp.enable = true;
 
   # Set your time zone.
   time.timeZone = "Asia/Tokyo";

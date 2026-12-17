@@ -67,6 +67,9 @@
             wemeet
             feishu
             whatsapp-electron
+	    godot
+	    blender
+	    ffmpeg
             (callPackage ../packages/tern { })
           ];
         })

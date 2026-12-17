@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, lib, secrets, ... }:
+let
+  # Fish single quotes allow escaped backslashes and single quotes.
+  escapeFishArg = value: "'${builtins.replaceStrings [ "\\" "'" ] [ "\\\\" "\\'" ] value}'";
+in
 {
   programs.fish = {
     enable = true;
@@ -14,6 +18,11 @@
       lt = "eza --tree --level=2";
       cat = "bat --style=plain --paging=never";
     };
+    shellInitLast = lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (name: value: "set -gx -- ${escapeFishArg name} ${escapeFishArg value}") (
+        secrets.env or { }
+      )
+    );
     interactiveShellInit = ''
       set -gx LANGUAGE en
       zoxide init fish | source
