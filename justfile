@@ -8,6 +8,7 @@ alias b := build
 alias s := switch
 alias c := clean
 alias u := update
+alias p := pull
 
 build hostname=HOSTNAME:
     #!/usr/bin/env bash
@@ -40,3 +41,11 @@ update message="update":
     fi
     git commit -m "{{message}}"
     git push
+
+pull:
+    #!/usr/bin/env bash
+    if git status --porcelain | grep -q "^[AM]. secrets.toml"; then
+        echo "Unstaging secrets.toml..."
+        git restore --staged secrets.toml
+    fi
+    git pull
