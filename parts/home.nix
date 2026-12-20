@@ -64,6 +64,7 @@
         ../modules/home-manager/desktop
         ({ pkgs, ... }: {
           home.packages = with pkgs; [
+            cloudflared
             wemeet
             feishu
             whatsapp-electron
