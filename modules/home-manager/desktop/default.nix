@@ -10,9 +10,6 @@
   ];
 
   home.packages = with pkgs; [
-    # wayland
-    wl-clipboard
-
     # browser
     google-chrome
 
