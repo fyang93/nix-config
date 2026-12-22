@@ -13,6 +13,7 @@
     ripgrep
     fd
     jq
+    poppler-utils # pdftotext, pdfinfo, etc.
 
     just
     uv
