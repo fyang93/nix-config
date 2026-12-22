@@ -25,6 +25,7 @@ in
     );
     interactiveShellInit = ''
       set -gx LANGUAGE en
+      set -gx PI_CLIPBOARD_OSC52 1
       zoxide init fish | source
       fnm env --use-on-cd --version-file-strategy=recursive --shell fish | source
       set -g fish_features no-expand-full qmark-noglob stderr-nocaret
