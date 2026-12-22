@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   stdenv,
-  requireFile,
+  fetchurl,
   autoPatchelfHook,
   copyDesktopItems,
   makeDesktopItem,
@@ -15,18 +15,13 @@
   wayland,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
+let
+  source = (lib.importJSON ../sources.json).tern;
+in
+stdenvNoCC.mkDerivation {
   pname = "tern";
-  version = "0.9.36";
-
-  src = requireFile {
-    name = "Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-XEJvGCxnK0GotYbhDrCNXwUG6ZDEMfpHYZYcgt7/zzI=";
-    message = ''
-      Download Tern ${finalAttrs.version} from Stencil, then run:
-        nix-store --add-fixed sha256 packages/tern/Tern-${finalAttrs.version}-linux-x86_64.tar.gz
-    '';
-  };
+  inherit (source) version;
+  src = fetchurl { inherit (source) url hash; };
 
   strictDeps = true;
   nativeBuildInputs = [ autoPatchelfHook copyDesktopItems ];
@@ -68,4 +63,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     platforms = [ "x86_64-linux" ];
     mainProgram = "tern";
   };
-})
+}

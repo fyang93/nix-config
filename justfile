@@ -31,6 +31,10 @@ clean:
     home-manager expire-generations "-7 days"
     nix-collect-garbage -d
 
+# Refresh local packages; pass "nixpkgs" to also update nixpkgs.
+update-packages extra="":
+    @bash packages/update.sh {{quote(extra)}}
+
 update message="update":
     #!/usr/bin/env bash
     set -euo pipefail

@@ -21,7 +21,6 @@
 
     herdr # Herdr TUI
     herdr-core # hc CLI / core service
-    #(pkgs.callPackage ./herdr.nix { })
   ];
 
   home.username = username;

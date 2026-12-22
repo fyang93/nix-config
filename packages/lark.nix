@@ -1,6 +1,8 @@
 { pkgs, lib }:
 
 let
+  source = (lib.importJSON ./sources.json).lark;
+
   # 直接沿用原版 feishu 的依赖定义列表
   rpath = lib.makeLibraryPath (with pkgs; [
     alsa-lib
@@ -55,15 +57,10 @@ let
     xdg-utils
   ]);
 in
-(pkgs.feishu.override { }).overrideAttrs (oldAttrs: rec {
+(pkgs.feishu.override { }).overrideAttrs (oldAttrs: {
   pname = "lark";
-  version = "7.54.11";
-
-  # https://www.larksuite.com/api/downloads
-  src = pkgs.fetchurl {
-    url = "https://sf16-sg.larksuitecdn.com/obj/lark-artifact-storage/16f3e68c/Lark-linux_x64-7.54.11.deb";
-    sha256 = "sha256-qrQC5rMMJc9Obp1QXkQxpPkC29vktKbSoUPVmZQqAdk=";
-  };
+  inherit (source) version;
+  src = pkgs.fetchurl { inherit (source) url hash; };
 
   installPhase = ''
     runHook preInstall

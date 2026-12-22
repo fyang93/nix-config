@@ -2,6 +2,21 @@
 
 这里存放项目自己维护的 Nix 包定义。包放在这里并不会自动安装到任何系统或用户环境；需要在相应的配置中引用它。
 
+## 更新软件包
+
+在仓库根目录任选一条命令：
+
+```bash
+just update-packages          # 只更新自打包的 Tern 和 Lark
+just update-packages nixpkgs  # 同时执行 nix flake update nixpkgs，包含 Herdr
+```
+
+`herdr`、`herdr-core` 和 `herdr-desktop` 都来自 Nixpkgs。第二条命令会更新整个 `nixpkgs` 输入，不只影响 Herdr；具体版本取决于 nixos-unstable 的打包进度。
+
+命令只更新版本记录，不安装软件，也不会提交或推送。检查差异后用 `just switch` 应用 Home Manager 配置。目前 `yang@home` 启用了 Tern，使用的是 Nixpkgs 的飞书（`feishu`），没有启用国际版 Lark。
+
+`packages/update.sh` 通过官方 API 查询版本，跳过版本未变的包。新包下载并校验成功后，统一把版本、下载地址和 SHA-256 写入 `packages/sources.json`。新增自打包软件时，在脚本中加入对应的 `update` 调用，并在包定义中读取该文件。更新依赖 Bash、curl、jq 和 Nix。
+
 ## 配置原则
 
 优先按用户安装；只有需要让一台主机的所有用户都能使用时，才考虑系统级安装：
@@ -48,9 +63,11 @@
 
 ```text
 packages/
+  sources.json
+  update.sh
+  lark.nix
   tern/
     default.nix
-    Tern-版本-linux-x86_64.tar.gz
 ```
 
 这种目录形式同样使用 `callPackage`，将路径指向包目录即可：
@@ -60,13 +77,3 @@ packages/
 ```
 
 Nix 会自动读取目录中的 `default.nix`。引用包时应确认目标系统与包兼容；例如只支持 Linux x86_64 的软件，不要添加到不兼容的 Darwin 或 ARM 配置中。
-
-### Tern
-
-Tern 的安装包需要从 Stencil 登录下载，压缩包保存在 `packages/tern/`，不提交到 Git。首次安装或清理 Nix store 后缺少安装包时，在仓库根目录运行：
-
-```bash
-nix-store --add-fixed sha256 packages/tern/Tern-0.9.36-linux-x86_64.tar.gz
-```
-
-`packages/tern/default.nix` 通过 `requireFile` 按文件名和 SHA-256 使用这份安装包。目前只在 `parts/home.nix` 的 `yang@home` 中启用。

@@ -1,0 +1,12 @@
+{
+  "tern": {
+    "version": "1.0.1",
+    "url": "https://build.stencil.so/d/tern/20261220-234644-5803524/Tern-1.0.1-linux-x86_64.tar.gz",
+    "hash": "sha256-qfRVenGzHYBBJRl0kqe/fIhLm3tZ7EF+lfrjcYFf23E="
+  },
+  "lark": {
+    "version": "8.4.24",
+    "url": "https://lf16-larkversion.larksuitecdn.com/obj/lark-version-sg/8afab53b/Lark-linux_x64-8.4.24.deb",
+    "hash": "sha256-KUwt21e7j0Hfs5ALVqJJt7m64ALkUOSiXyOvZucToX0="
+  }
+}
