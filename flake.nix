@@ -1,4 +1,4 @@
-{
+rec {
   description = "NixOS Flake (Migrated to flake-parts)";
 
   inputs = {
@@ -32,8 +32,8 @@
         ./parts/nixos.nix
         ./parts/home.nix
       ];
-    
-      _module.args = { inherit secrets; };
+
+      _module.args = { inherit secrets nixConfig; };
     };
 
   nixConfig = {
@@ -41,15 +41,14 @@
       "nix-command"
       "flakes"
     ];
-    substituters = [
-      "https://cache.nixos.org"
-      #"https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-      #"https://mirrors.ustc.edu.cn/nix-channels/store"
-      #"https://mirror.sjtu.edu.cn/nix-channels/store"
+    # Keep cache.nixos.org (priority 40) and any user-configured caches.
+    extra-substituters = [
       "https://nix-community.cachix.org"
+      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=50"
+      "https://mirrors.ustc.edu.cn/nix-channels/store?priority=51"
+      "https://mirror.sjtu.edu.cn/nix-channels/store?priority=52"
     ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };

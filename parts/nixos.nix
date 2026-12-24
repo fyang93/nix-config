@@ -1,11 +1,20 @@
-{ inputs, secrets, ... }:
+{
+  inputs,
+  secrets,
+  nixConfig,
+  ...
+}:
+let
+  commonArgs = {
+    username = "yang";
+    inherit nixConfig;
+  };
+in
 {
   flake.nixosConfigurations = {
     wsl = inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {
-        username = "yang";
-      };
+      specialArgs = commonArgs;
       modules = [
         inputs.nixos-wsl.nixosModules.default
         ../hosts/wsl
@@ -15,10 +24,7 @@
     };
     nas = inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {
-        username = "yang";
-	      inherit secrets;
-      };
+      specialArgs = commonArgs // { inherit secrets; };
       modules = [
         ../hosts/nas
         ../modules/nixos/common/graphics.nix
@@ -31,10 +37,7 @@
     };
     home = inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {
-        username = "yang";
-        inherit secrets;
-      };
+      specialArgs = commonArgs // { inherit secrets; };
       modules = [
         ../hosts/home
         ../modules/nixos/common/graphics.nix
