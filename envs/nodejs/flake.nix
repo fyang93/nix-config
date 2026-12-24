@@ -21,7 +21,7 @@
         devShell = pkgs.mkShell {
           buildInputs = with pkgs; [
             nodejs_24
-            nodePackages.pnpm
+            pnpm
           ];
           shellHook = ''
             echo "Node.js version: $(node --version)"
