@@ -12,12 +12,6 @@
     fcitx5.waylandFrontend = true;
   };
 
-  home.sessionVariables = {
-    XMODIFIERS = "@im=fcitx";
-    GTK_IM_MODULE = "fcitx";
-    QT_IM_MODULE = "fcitx";
-  };
-
   home.file.".config/fcitx5/profile" = {
     source = ./profile;
     force = true;
