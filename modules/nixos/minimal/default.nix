@@ -13,7 +13,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    home-manager
     wget
     curl
     tree

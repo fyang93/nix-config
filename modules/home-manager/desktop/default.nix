@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   imports = [
-    # ../custom
     ./terminal
     ./fcitx5
     ./xdg.nix

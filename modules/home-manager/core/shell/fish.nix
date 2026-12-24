@@ -11,7 +11,6 @@ in
       g = "git";
       j = "just";
       h = "herdr";
-      y = "yazi";
     };
     shellAliases = {
       l = "eza -lah";
@@ -29,6 +28,7 @@ in
       zoxide init fish | source
       fnm env --use-on-cd --version-file-strategy=recursive --shell fish | source
       set -g fish_features no-expand-full qmark-noglob stderr-nocaret
+      fish_config theme choose catppuccin-mocha
     '';
     plugins = with pkgs.fishPlugins; [
       {

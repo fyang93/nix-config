@@ -1,12 +1,10 @@
-{ username, useremail, lib, ... }:
+{ username, lib, ... }:
 {
   programs = {
     git = {
       enable = true;
-      settings.user = {
-        name = lib.mkDefault username;
-        email = "${useremail}";
-      };
+      lfs.enable = true;
+      settings.user.name = lib.mkDefault username;
     };
 
     gh = {

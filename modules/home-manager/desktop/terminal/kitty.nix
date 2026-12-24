@@ -2,9 +2,8 @@
 {
   programs.kitty = {
     enable = true;
-    #themeFile = "Catppuccin-Mocha";
+    themeFile = "Catppuccin-Mocha";
     enableGitIntegration = true;
-    shellIntegration.enableBashIntegration = true;
     settings = {
       window_padding_width = "5 10 5 10";
       cursor_trail = 3;

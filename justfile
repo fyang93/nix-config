@@ -1,5 +1,11 @@
 HOSTNAME := env('HOSTNAME', `echo $HOSTNAME`)
-HOMECONF := env('HOMECONF', `if [ "$(uname)" = Darwin ]; then echo "$USER"; else echo "$USER@$HOSTNAME"; fi`)
+HOMECONF := env('HOMECONF', ```
+    case "$(uname):$USER" in
+        Darwin:bytedance) echo "amy@mac" ;;
+        Darwin:*) echo "$USER" ;;
+        *) echo "$USER@$HOSTNAME" ;;
+    esac
+```)
 
 default:
     @just --list

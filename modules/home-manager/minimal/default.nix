@@ -1,31 +1,31 @@
-{ pkgs, username, lib, ... }:
+{ pkgs, ... }:
 {
-  imports = [
-    ./shell
-    ./git.nix
-    ./archive.nix
-  ];
-
-  nixpkgs.config.allowUnfree = true;
+  imports = [ ../core ];
 
   home.packages = with pkgs; [
-    fastfetch
-    ripgrep
-    fd
-    jq
     poppler-utils # pdftotext, pdfinfo, etc.
 
-    just
-    uv
-    bun
-    fnm # Node.js version manager (official nodejs.org builds)
-
-    herdr # Herdr TUI
-    herdr-core # hc CLI / core service
+    # Archive
+    zip
+    unzip
+    _7zz
   ];
 
-  home.username = username;
-  home.homeDirectory = lib.mkDefault "/home/${username}";
+  programs = {
+    fish.shellAbbrs.y = "yazi";
 
-  home.stateVersion = "26.05";
+    neovim = {
+      enable = true;
+      vimAlias = true;
+      waylandSupport = pkgs.stdenv.hostPlatform.isLinux;
+      extraConfig = ''
+        set clipboard+=unnamedplus
+      '';
+    };
+
+    yazi = {
+      enable = true;
+      enableFishIntegration = true;
+    };
+  };
 }

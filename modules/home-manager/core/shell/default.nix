@@ -20,18 +20,14 @@
     "$HOME/.local/bin"
     "$NPM_CONFIG_PREFIX/bin"
     "$BUN_INSTALL/bin"
-    # fnm default node, for non-interactive shells
+    # Use fnm's default Node.js in non-interactive shells.
     "$HOME/.local/share/fnm/aliases/default/bin"
   ];
 
   programs = {
-    neovim = {
+    direnv = {
       enable = true;
-      vimAlias = true;
-      waylandSupport = pkgs.stdenv.hostPlatform.isLinux;
-      extraConfig = ''
-        set clipboard+=unnamedplus
-      '';
+      nix-direnv.enable = true;
     };
 
     # A cross-shell prompt
@@ -45,12 +41,6 @@
       enable = true;
       fileWidget.command = "fd --type f";
       changeDirWidget.command = "fd --type d";
-      enableFishIntegration = true;
-    };
-
-    # Terminal file manager
-    yazi = {
-      enable = true;
       enableFishIntegration = true;
     };
 
